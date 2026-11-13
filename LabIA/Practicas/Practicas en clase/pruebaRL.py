@@ -43,9 +43,21 @@ plt.pie(
 )
 plt.title('Resultados de la clasificación - Breast Cancer')
 plt.axis('equal')
+plt.savefig('resultados_clasificacion.png')  # Guardar la gráfica como archivo PNG
+
+
+#Matriz de confusión
+from sklearn.metrics import confusion_matrix
+cm = confusion_matrix(y_test, y_pred)
+plt.figure(figsize=(6, 4))
+plt.imshow(cm, interpolation='nearest', cmap=plt.cm.Blues)
+plt.title('Matriz de Confusión')
+plt.colorbar()
+tick_marks = np.arange(2) 
 
 #guardar grafica
-plt.savefig('resultados_clasificacion.png')
+plt.savefig('matriz_confusion.png')
+
 
 # Mostrar grafica
 plt.show()
